@@ -34,7 +34,7 @@ let zoomP2=1.15;try{const z2=parseFloat(localStorage.getItem('smalleys_zoom2'));
 function setView(w,h,z){VWv=w;VHv=h;Z=z;camW=w/z;camH=h/z;}
 /* GAME VERSION: bump GAME_VERSION every time the game is updated (it is also the online-play version check) */
 let WMX=56,WMY=36;
-const GAME_VERSION='3.3',VERSION_LABEL='v.'+GAME_VERSION+' BETA';
+const GAME_VERSION='3.6',VERSION_LABEL='v.'+GAME_VERSION+' BETA';
 try{document.title="Smalley's Zombies  "+VERSION_LABEL;}catch(e){}
 const RAMP={1:['#fff8d0','#ffd24a','#ff8a1c','#d03a10','#4a2418'],2:['#ffffff','#f4fbff','#d6ecff','#bcdcf2']};
 const FONT='"Trebuchet MS","Segoe UI",Arial,sans-serif';
@@ -4280,6 +4280,12 @@ function azHatDraw(h,PL,t,ox){
     case 'horns':{ctx.fillStyle=c1;ctx.beginPath();ctx.arc(ox,0,6.8,0,TAU);ctx.fill();ctx.fillStyle=c0;ctx.beginPath();ctx.arc(ox-1,0,5.4,0,TAU);ctx.fill();ctx.strokeStyle='#e8dcc0';ctx.lineWidth=2.6;ctx.lineCap='round';for(const sd of [-1,1]){ctx.beginPath();ctx.moveTo(ox+1,sd*5);ctx.quadraticCurveTo(ox+7,sd*11,ox+13,sd*7.4);ctx.stroke();}ctx.lineCap='butt';const le=PL.lens||'#d86aff';ctx.save();ctx.shadowColor=le;ctx.shadowBlur=6;ctx.fillStyle=le;ctx.beginPath();ctx.ellipse(ox+4.6,-2.2,1.3,0.8,0,0,TAU);ctx.ellipse(ox+4.6,2.2,1.3,0.8,0,0,TAU);ctx.fill();ctx.restore();return true;}
     case 'crownk':{crown(5.8);const tt=t||0;for(let i=0;i<8;i++){const a=i*TAU/8,r0=5.2,r1=10.4+(i%2)*1.6;ctx.fillStyle='hsl('+((tt*60+i*45)%360|0)+',90%,78%)';ctx.beginPath();ctx.moveTo(ox+Math.cos(a-0.22)*r0,Math.sin(a-0.22)*r0);ctx.lineTo(ox+Math.cos(a)*r1,Math.sin(a)*r1);ctx.lineTo(ox+Math.cos(a+0.22)*r0,Math.sin(a+0.22)*r0);ctx.closePath();ctx.fill();}ctx.save();ctx.shadowColor='#fff';ctx.shadowBlur=6;ctx.fillStyle='#ffffff';ctx.beginPath();ctx.arc(ox,0,2.2,0,TAU);ctx.fill();ctx.restore();return true;}
     case 'mohawk':{ctx.fillStyle=PL.sk1||'#c4906a';ctx.beginPath();ctx.arc(ox,0,6.4,0,TAU);ctx.fill();ctx.fillStyle=PL.c0||'#6aff4a';for(let i=0;i<5;i++){ctx.beginPath();ctx.moveTo(ox-6+i*3,-1.6);ctx.lineTo(ox-5+i*3,0);ctx.lineTo(ox-6+i*3,1.6);ctx.lineTo(ox-9+i*3,0);ctx.closePath();ctx.fill();}return true;}
+    case 'eclipse':{const tt=t||0;
+      ctx.save();for(let i=0;i<14;i++){const a=i*TAU/14+tt*0.9,r0=6.6,r1=9.4+(i%2)*2.8+Math.sin(tt*5+i)*0.8;ctx.fillStyle=i%2?'#ffd24a':'#fff3b0';ctx.beginPath();ctx.moveTo(ox+Math.cos(a-0.1)*r0,Math.sin(a-0.1)*r0);ctx.lineTo(ox+Math.cos(a)*r1,Math.sin(a)*r1);ctx.lineTo(ox+Math.cos(a+0.1)*r0,Math.sin(a+0.1)*r0);ctx.closePath();ctx.fill();}ctx.restore();
+      ctx.save();ctx.shadowColor='#ffd24a';ctx.shadowBlur=9;ctx.strokeStyle='#fff3b0';ctx.lineWidth=1.3;ctx.beginPath();ctx.arc(ox,0,6.7,0,TAU);ctx.stroke();ctx.restore();
+      ctx.fillStyle='#07060c';ctx.beginPath();ctx.arc(ox,0,6.3,0,TAU);ctx.fill();
+      ctx.fillStyle='rgba(176,74,255,.55)';ctx.beginPath();ctx.arc(ox-1.4,-1.4,2.6,0,TAU);ctx.fill();
+      ctx.save();ctx.shadowColor='#ffd24a';ctx.shadowBlur=5;ctx.fillStyle='#ffe27a';ctx.beginPath();ctx.arc(ox+5.4,-1.9,0.95,0,TAU);ctx.arc(ox+5.4,1.9,0.95,0,TAU);ctx.fill();ctx.restore();return true;}
     case 'shades':{hairCap();ctx.fillStyle='#111';ctx.beginPath();ctx.ellipse(ox+5,-2.6,1.8,2.4,0,0,TAU);ctx.ellipse(ox+5,2.6,1.8,2.4,0,0,TAU);ctx.fill();ctx.fillRect(ox+4.4,-0.6,1.2,1.2);ctx.fillStyle='rgba(255,255,255,.4)';ctx.fillRect(ox+4.6,-3.6,0.8,1.2);return true;}
   }
   return false;
@@ -4892,9 +4898,9 @@ function ggBuild(){
   ox=4;oy=3;
   const wr=[[24,27],[23,28],[22,29],[22,29],[23,28],[24,27]];
   for(let i=0;i<6;i++)R(wr[i][0]+2,16+i,wr[i][1]+2,16+i,Fu,126);
-  // the train, the tower, the windmill
-  for(const c of GG_TRAIN)R(c.x,c.y,c.x+c.w-1,c.y+c.h-1,Wl,134);
+  // the train, the tower, the windmill   (offsets back to zero first: the oasis above left them on, which pushed the train's walls 4 tiles right and 3 tiles down from where it is drawn)
   ox=0;oy=0;
+  for(const c of GG_TRAIN)R(c.x,c.y,c.x+c.w-1,c.y+c.h-1,Wl,134);
   R(22,12,23,13,Wl,135);R(52,33,53,34,Wl,135);
   for(const [x,y] of GG_ROCKS)R(x,y,x,y,Wl,128);
   for(const [x,y] of GG_CRATES){const k=idx(x,y);if(grid[k]===F){grid[k]=Wl;fkind[k]=123;}}
@@ -14071,7 +14077,7 @@ const BACKTO={mode:'main',name:'mode',diff:'name',maps:'diff',ready:'maps',how:'
 function nowS(){return performance.now()/1000;}
 function goMenu(){tgSongStop();state='title';menu.page='main';menu.sel=0;menu.t0=nowS();paused=false;try{ambient(false);}catch(e){}if(AC&&!muted)musicStart();}
 function menuToast(s){menu.toast={s:s,t:nowS()};sfx('error');}
-function menuBack(){if(PVPA)return;if(menu.page==='maps'&&menu.chapOpen){menu.chapOpen=false;menu.sel=0;sfx('tick');return;}const b=BACKTO[menu.page];if(!b)return;menu.page=b;menu.sel=0;menu.ready=[false,false];menu.readyT=0;if(b==='name')menu.field=0;sfx('tick');}
+function menuBack(){if(PVPA)return;if(menu.page==='maps'&&menu.chapOpen){menu.chapOpen=false;menu.sel=0;sfx('tick');return;}let b=BACKTO[menu.page];if(!b)return;if(b==='name'&&ACC.me&&menu.mode!=='coop')b='mode';menu.page=b;menu.sel=0;menu.ready=[false,false];menu.readyT=0;if(b==='name')menu.field=ACC.me?1:0;sfx('tick');}
 function glassP(){return clamp((nowS()-menu.glassT0-0.7)/1.6,0,1);}
 function menuGate(){if(glassP()<1)return;audioInit();menu.page='main';menu.sel=0;menu.t0=nowS();try{musicStart();}catch(e){}try{sfx('tick');}catch(e){}}
 /* ---------------- TESTING MODE (sandbox) ---------------- */
@@ -14268,7 +14274,8 @@ function drawSboxPage(t){
 
 function nameErr(s){menu.err={s:s,t:nowS()};sfx('error');}
 function nameConfirm(){
-  const co=menu.mode==='coop',f=menu.field;
+  const co=menu.mode==='coop';if(ACC.me&&co){menu.names[0]=ACC.me.n;if(menu.field===0)menu.field=1;}
+  const f=menu.field;
   if(!menu.names[f].length){nameErr('Type a name first');return;}
   if(co&&f===0&&!menu.names[1].length){menu.field=1;sfx('tick');return;}
   if(co&&!menu.names[0].length){menu.field=0;nameErr('Player 1 needs a name too');return;}
@@ -14280,8 +14287,10 @@ function menuActivate(i){
   if(PVPA)return;
   audioInit();
   switch(menu.page){
-    case 'mode':if(i===3){menuBack();return;}if(i===2){sfx('tick');onlineOpen();return;}menu.mode=i===1?'coop':'single';menu.page='name';menu.field=0;sfx('tick');return;
-    case 'name':{const nf=menu.mode==='coop'?2:1;if(i<nf){menu.field=i;sfx('tick');}else if(i===nf)nameConfirm();else menuBack();return;}
+    case 'mode':if(i===3){menuBack();return;}if(i===2){sfx('tick');onlineOpen();return;}menu.mode=i===1?'coop':'single';menu.page='name';menu.field=0;
+      if(ACC.me){menu.names[0]=ACC.me.n;if(menu.mode==='coop')menu.field=1;else{menu.page='diff';menu.sel=DIFF;menu.t0=nowS();}}   /* signed in: your account name is used, no typing */
+      sfx('tick');return;
+    case 'name':{const nf=menu.mode==='coop'?2:1;if(i<nf){if(ACC.me&&i===0){sfx('error');return;}menu.field=i;sfx('tick');}else if(i===nf)nameConfirm();else menuBack();return;}
     case 'gate':menuGate();return;
     case 'how':menuBack();return;
     case 'ready':menuBack();return;
@@ -14325,11 +14334,12 @@ function menuKey(code,key){
   const OK=code==='Enter'||code==='Space'||code==='NumpadEnter';
   const co=menu.mode==='coop';
   if(menu.page==='name'){
+    if(ACC.me){menu.names[0]=ACC.me.n;if(co&&menu.field===0)menu.field=1;}
     const f=menu.field;
     if(code==='Escape'){menuBack();return;}
     if(code==='Enter'||code==='NumpadEnter'){nameConfirm();return;}
     if(code==='Backspace'){menu.names[f]=menu.names[f].slice(0,-1);sfx('tick');return;}
-    if(code==='Tab'||code==='ArrowDown'||code==='ArrowUp'){if(co){menu.field^=1;sfx('tick');}return;}
+    if(code==='Tab'||code==='ArrowDown'||code==='ArrowUp'){if(co&&!ACC.me){menu.field^=1;sfx('tick');}return;}
     if(key&&key.length===1){
       if(/^[A-Za-z0-9_]$/.test(key)){if(menu.names[f].length<11){menu.names[f]+=key;sfx('tick');}else nameErr('Max 11 characters');}
       else nameErr('Only letters, numbers and _');
@@ -15054,7 +15064,7 @@ function drawNamePage(t){
   txt(co?'ENTER BOTH CALL SIGNS':'ENTER YOUR NAME',VW/2,92,'bold 44px '+HORROR,GOLD,'center','#000');
   txt('Up to 11 characters. Letters, numbers and _ only.',VW/2,122,F(14),'#dfe6dc','center');
   if(co){
-    drawField(70,210,380,'PLAYER 1  (WASD + F)',PAL[0].ring,menu.names[0],menu.field===0,t);menu.rects.push({x:70,y:210,w:380,h:64});
+    drawField(70,210,380,ACC.me?'PLAYER 1  (SIGNED IN)':'PLAYER 1  (WASD + F)',PAL[0].ring,menu.names[0],menu.field===0&&!ACC.me,t);menu.rects.push({x:70,y:210,w:380,h:64});
     drawField(510,210,380,'PLAYER 2  (ARROWS + L)',PAL[1].ring,menu.names[1],menu.field===1,t);menu.rects.push({x:510,y:210,w:380,h:64});
   }else{
     drawField(280,210,400,'YOUR NAME',PAL[0].ring,menu.names[0],true,t);menu.rects.push({x:280,y:210,w:400,h:64});
@@ -15067,7 +15077,7 @@ function drawNamePage(t){
   ctx.fillStyle='rgba(10,15,12,.85)';rrPath(VW/2+10,by,bw,bh,10);ctx.fill();ctx.strokeStyle=GOLD;ctx.lineWidth=2;rrPath(VW/2+10,by,bw,bh,10);ctx.stroke();
   txt('BACK',VW/2+10+bw/2,by+34,'26px '+HORROR,GOLD,'center');
   if(menu.err&&t-menu.err.t<1.8){const a=clamp((1.8-(t-menu.err.t))*2,0,1);ctx.globalAlpha=a;txt(menu.err.s,VW/2,440,'bold 20px '+FONT,'#ff7766','center','#000');ctx.globalAlpha=1;}
-  txt(co?'Enter locks a name in.  Tab switches between players.':'Enter to lock in your name.',VW/2,500,F(12,false),'rgba(242,183,5,.75)','center');
+  txt(co?(ACC.me?'Player 1 is your account name. Type a call sign for Player 2 and press Enter.':'Enter locks a name in.  Tab switches between players.'):'Enter to lock in your name.',VW/2,500,F(12,false),'rgba(242,183,5,.75)','center');
 }
 function drawReadyPage(t){
   menuPageBack(t);menu.rects=[];
@@ -16982,13 +16992,14 @@ function updateToast(){const t=OL.el&&OL.el.querySelector('#o-toast');if(t){t.te
 function hideOverlay(){if(OL.el)OL.el.style.display='none';online.view='';try{cv.focus();}catch(e){}}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function showView(v){
+  if(ACC.me&&ACC.me.n)online.name=ACC.me.n;
   olInit();online.view=v;OL.el.style.display='flex';for(const k in keys)keys[k]=false;mouse.down=false;
   const err=online.msg?'<div class="err">'+esc(online.msg)+'</div>':'';
   let h='';
   const art='<canvas id="o-art" width="1000" height="230"'+((v==='home'||v==='lobby')?' style="height:112px;object-fit:cover;object-position:50% 42%"':'')+'></canvas>';
   if(v==='home'){
     h=art+'<h1>ONLINE PARTY</h1><div class="sub">Play with friends on other computers  -  '+VERSION_LABEL+'</div>'+err+
-      '<div class="lbl"><h2>YOUR USERNAME</h2><b>REQUIRED</b></div><input id="o-name" maxlength="11" placeholder="Pick a username to play" value="'+esc(online.name)+'" autocomplete="off">'+
+      (ACC.me?'<div class="lbl"><h2>PLAYING AS</h2><b>SIGNED IN</b></div><input id="o-name" maxlength="11" value="'+esc(ACC.me.n)+'" readonly style="opacity:.85;cursor:default" autocomplete="off">':'<div class="lbl"><h2>YOUR USERNAME</h2><b>REQUIRED</b></div><input id="o-name" maxlength="11" placeholder="Pick a username to play" value="'+esc(online.name)+'" autocomplete="off">')+
       '<div class="sp"></div><button class="g'+(online.name?'':' need')+'" style="width:100%" data-a="create">CREATE PARTY</button>'+
       '<div class="lbl"><h2>PARTIES YOU CAN JOIN</h2><button class="d" style="padding:3px 10px;font-size:12px" data-a="refresh">REFRESH</button></div><div id="o-plist" class="plist"></div>'+
       '<h2>HAVE A PARTY CODE?</h2><div class="row"><input id="o-code" class="code" style="font-size:24px;letter-spacing:7px" maxlength="5" placeholder="CODE" value="'+esc(online.joinCode||'')+'" autocomplete="off" spellcheck="false"><button class="'+(online.name?'':'need')+'" data-a="join">JOIN BY CODE</button></div>'+
@@ -18127,6 +18138,8 @@ const ACAT=(function(){
   add('sk','x6','Storm Caller','l',{set:'Living Legends',shop:false,src:['own','x6'],aura:'storm',fx:'Lightning arcs off you on every kill'});
   add('sk','x7','Void Reaper','l',{set:'Living Legends',shop:false,src:['own','x7'],aura:'void',fx:'Souls stream in and you glow purple, then fade, on every kill'});
   add('sk','x8','Crystal Monarch','l',{set:'Living Legends',shop:false,src:['own','x8'],aura:'prism',fx:'A rainbow shockwave rings out on every kill'});
+  // account-only skin: the server hands it to the account with this exact name and takes it back if the name changes
+  add('sk','mx1','Solar Eclipse','x',{set:'Exclusive',shop:false,crate:false,own:'maxmarcuuu',src:['own','mx1'],aura:'eclipse',fx:'A golden corona flares and sweeps out on every kill',excl:'Made only for the account maxmarcuuu'});
   const T=[['Scarecrow','e','leaf'],['Harvest Chef','e','leaf'],['Pilgrim Captain','l','gold'],['Pumpkin King','l','fire'],['Turkey Tom','l','feather']];
   T.forEach((d,i)=>add('sk','t'+(i+1),d[0],d[1],{set:'Harvest Pass',shop:false,crate:false,pass:true,src:['own','t'+(i+1)],aura:d[2]}));
   // ---- name colors ----
@@ -18173,7 +18186,11 @@ const ACAT=(function(){
   const CO={rs:5,gc:25,mw:250,ggr:20,ggm:100};
   const LADDER={pts:{ggk:1,ggr:3,ggm:10},prize:[{c:3000,it:'f11'},{c:2000,it:'f11'},{c:1500,it:'f11'},{c:750},{c:750},{c:750},{c:750},{c:750},{c:750},{c:750}]};
   const MAPN=['Horizon High','The Second Floor','The Final Lesson',"Gobbler's Hollow",'Midnight Mall','Western Arizona City','Player V Player'];
-  return {RAR,PRICE,CRATE,I,LEVEL_SKINS,LEVEL_LEGENDS,xpTotal,levelReward,SEASON,Q,QR,XP,CO,LADDER,MAPN};
+  // ---- double XP event: every XP gain is multiplied while it is on (the server applies it, the menu shows it) ----
+  const BOOST={mult:2,end:'2026-12-01T08:00:00Z',title:'LAST DAY OF THANKSGIVING SEASON PASS! DOUBLE XP!!'};
+  const boostOn=t=>(t||Date.now())<Date.parse(BOOST.end);
+  const boostMul=t=>boostOn(t)?BOOST.mult:1;
+  return {BOOST,boostOn,boostMul,RAR,PRICE,CRATE,I,LEVEL_SKINS,LEVEL_LEGENDS,xpTotal,levelReward,SEASON,Q,QR,XP,CO,LADDER,MAPN};
 })();
 
 /* ================= ACCOUNTS (optional): levels, coins, quests, season pass, crates, shop, locker, friends, ladder =================
@@ -18242,6 +18259,7 @@ const ACC_OWN={
   x6:{hat:'hood',t0:'#2a3a6a',t1:'#0a1030',stripe:'#7ae8ff',pk0:'#10204a',pk1:'#3a5aa8',pants:'#10183a',sh0:'#7ae8ff',sh1:'#ffffff',sleeve:'#1a2a5a',arm:'#a8c8ff',c0:'#2a3a6a',c1:'#0a1030',brim:'#7ae8ff',lens:'#9af4ff',tail:null,aura:'storm'},
   x7:{hat:'horns',t0:'#2a1040',t1:'#08020f',stripe:'#b04aff',pk0:'#1a0a2a',pk1:'#6a2aa8',pants:'#10061a',sh0:'#b04aff',sh1:'#e8c0ff',sleeve:'#1c0a2e',arm:'#6a4a80',c0:'#2a1040',c1:'#08020f',brim:'#b04aff',lens:'#d86aff',tail:null,aura:'void'},
   x8:{hat:'crownk',t0:'#bff0ff',t1:'#7a9ae8',stripe:'#ff9ae8',pk0:'#6a8ad8',pk1:'#e8ffff',pants:'#5a6ab8',sh0:'#ff9ae8',sh1:'#ffffff',sleeve:'#a8c8ff',arm:'#e0f4ff',c0:'#e8ffff',c1:'#8ab8ff',brim:'#ff9ae8',tail:null,aura:'prism'},
+  mx1:{hat:'eclipse',t0:'#1c1a2e',t1:'#05040c',stripe:'#ffd24a',pk0:'#0a0818',pk1:'#6a2aa8',pants:'#0c0a18',sh0:'#ffd24a',sh1:'#fff3b0',sleeve:'#14122a',arm:'#8a7aa8',sk0:'#e8c8a8',sk1:'#a8825e',c0:'#07060c',c1:'#000000',brim:'#ffd24a',tail:null,aura:'eclipse'},
   t1:{hat:'tgstraw',t0:'#c9a24a',t1:'#6a4a1a',stripe:'#7a2a1a',pk0:'#5a4020',pk1:'#a88a4a',pants:'#3a5a8a',sh0:'#3a5a8a',sh1:'#e0c070',sleeve:'#b8903e',c0:'#e0c070',c1:'#a8843a',brim:'#6a4a22',tail:'#e0c070',aura:'leaf'},
   t2:{hat:'tgchef',t0:'#ffffff',t1:'#d8cfc0',stripe:'#d2691e',pk0:'#7a4a22',pk1:'#c08040',pants:'#5a3a22',sh0:'#d2691e',sh1:'#fff3d0',sleeve:'#f2efe6',c0:'#ffffff',c1:'#e8e0d0',brim:'#d2691e',tail:null,aura:'leaf'},
   t3:{hat:'tgpilgrim',t0:'#3a3a46',t1:'#101016',stripe:'#f3ead2',pk0:'#4a2c14',pk1:'#8a5a30',pants:'#2a2418',sh0:'#d9a521',sh1:'#fff0b0',sleeve:'#1a1a22',c0:'#0b0b0e',c1:'#1c1c21',brim:'#ffd24a',tail:null,aura:'gold'},
@@ -18323,6 +18341,18 @@ function drawAura(kind,t,p,kt){
     for(let i=0;i<6;i++){const a=t*1.1+i*TAU/6,rr=18+Math.sin(t*2+i*1.3)*2;ctx.save();ctx.translate(Math.cos(a)*rr,Math.sin(a)*rr);ctx.rotate(a*2);ctx.globalAlpha=0.8;ctx.fillStyle='hsl('+((t*80+i*60)%360|0)+',100%,75%)';ctx.beginPath();ctx.moveTo(0,-3.4);ctx.lineTo(2,0);ctx.lineTo(0,3.4);ctx.lineTo(-2,0);ctx.closePath();ctx.fill();ctx.restore();}
     const g=ctx.createRadialGradient(0,0,4,0,0,22+kb*10);g.addColorStop(0,'rgba(220,240,255,'+(0.08+0.5*kb).toFixed(3)+')');g.addColorStop(1,'rgba(220,240,255,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,22+kb*10,0,TAU);ctx.fill();
     if(kt<1.1){const ph=kt/1.1;ctx.lineWidth=3.2*(1-ph)+0.6;for(let i=0;i<3;i++){const q=Math.max(0,ph-i*0.1);if(q<=0)continue;ctx.globalAlpha=(1-q)*0.95;ctx.strokeStyle='hsl('+((i*70+t*200)%360|0)+',100%,70%)';ctx.beginPath();ctx.arc(0,0,10+q*42,0,TAU);ctx.stroke();}}
+  }
+  else if(kind==='eclipse'){
+    const r=22+kb*20,g=ctx.createRadialGradient(0,0,5,0,0,r);g.addColorStop(0,'rgba(255,210,74,'+(0.10+0.62*kb).toFixed(3)+')');g.addColorStop(0.55,'rgba(176,74,255,'+(0.08+0.22*kb).toFixed(3)+')');g.addColorStop(1,'rgba(40,0,80,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,r,0,TAU);ctx.fill();
+    ctx.lineWidth=1.5;ctx.lineCap='round';
+    for(let i=0;i<3;i++){const a0=t*(1.1+kb*2)+i*TAU/3;ctx.globalAlpha=0.55+0.4*kb;ctx.strokeStyle=i%2?'#b04aff':'#ffd24a';ctx.beginPath();ctx.arc(0,0,17+kb*3,a0,a0+0.95);ctx.stroke();}
+    for(let i=0;i<2;i++){const a0=-t*1.7+i*Math.PI,rr=21+Math.sin(t*2.2+i)*1.6;ctx.globalAlpha=0.95;ctx.fillStyle=i?'#d9a6ff':'#ffe27a';ctx.beginPath();ctx.arc(Math.cos(a0)*rr,Math.sin(a0)*rr,2.1,0,TAU);ctx.fill();}
+    if(kt<1.4){const ph=kt/1.4;
+      ctx.globalAlpha=(1-ph)*0.95;ctx.strokeStyle='#fff3b0';ctx.lineWidth=2.6*(1-ph)+0.5;
+      for(let i=0;i<12;i++){const a=i*TAU/12+0.2,r0=11+ph*8,r1=14+ph*(36+(i%3)*9);ctx.beginPath();ctx.moveTo(Math.cos(a)*r0,Math.sin(a)*r0);ctx.lineTo(Math.cos(a)*r1,Math.sin(a)*r1);ctx.stroke();}
+      ctx.globalAlpha=(1-ph)*0.8;ctx.strokeStyle='#ffd24a';ctx.lineWidth=3*(1-ph)+0.6;ctx.beginPath();ctx.arc(0,0,10+ph*40,0,TAU);ctx.stroke();
+      ctx.globalAlpha=(1-ph)*0.6;ctx.strokeStyle='#b04aff';ctx.lineWidth=2*(1-ph)+0.4;ctx.beginPath();ctx.arc(0,0,6+ph*28,0,TAU);ctx.stroke();}
+    ctx.lineCap='butt';
   }
   else if(kind==='fire'){for(let i=0;i<6;i++){const ph=(t*0.9+i/6)%1,a=i*1.05+t*0.6,r=12+ph*10;ctx.globalAlpha=(1-ph)*0.8;ctx.fillStyle=i%2?'#ffb020':'#ff4a1a';ctx.beginPath();ctx.arc(Math.cos(a)*r,Math.sin(a)*r-ph*6,2.6*(1-ph)+0.8,0,TAU);ctx.fill();}}
   else if(kind==='gold'){for(let i=0;i<5;i++){const a=t*1.6+i*TAU/5,r=21+Math.sin(t*3+i)*2;ctx.globalAlpha=0.55+0.45*Math.sin(t*5+i*2);ctx.fillStyle='#ffe27a';ctx.save();ctx.translate(Math.cos(a)*r,Math.sin(a)*r);ctx.rotate(t*2+i);ctx.fillRect(-2.2,-0.6,4.4,1.2);ctx.fillRect(-0.6,-2.2,1.2,4.4);ctx.restore();}}
@@ -18486,6 +18516,7 @@ function accCss(){
   #accov h2{margin:12px 0 6px;font-size:12px;letter-spacing:2px;color:#ffcf8a}
   #accov p,#accov .tip{font-size:13px;color:#e8d4b4;line-height:1.45;margin:6px 0}
   #accov .tip{font-size:12px;color:#c8a882}
+  #accov .boosted{color:#ffe27a;text-shadow:0 0 10px #ff9a1a;animation:accbst 1s ease-in-out infinite alternate}@keyframes accbst{from{color:#ffd24a;text-shadow:0 0 4px #ff7a1a}to{color:#fff6c8;text-shadow:0 0 14px #ffb020}}
   #accov input{width:100%;box-sizing:border-box;padding:10px 12px;font:bold 17px ${FONT};background:#140a04;color:#fff;border:2px solid #6a4a2a;border-radius:10px;outline:none;-webkit-user-select:text;user-select:text;margin:3px 0}
   #accov input:focus{border-color:#ffb347}
   #accov button{font:bold 14px ${FONT};padding:9px 14px;border-radius:10px;border:2px solid #000;cursor:pointer;color:#2a1206;background:linear-gradient(#ffd27a,#e8902a);box-shadow:0 3px 0 #6a3a08}
@@ -18641,7 +18672,7 @@ function accRender(){
   accDrawCanvases(box);
   if(ACC.tab==='pass'&&ACC.view==='hub'){const tr=box.querySelector('.track'),cur=box.querySelector('.tier.cur');if(tr&&cur&&!ACC.passScrolled){ACC.passScrolled=1;tr.style.scrollBehavior='auto';tr.scrollLeft=cur.offsetLeft-tr.clientWidth/2+52;tr.style.scrollBehavior='';}}
 }
-function rarTag(it){const R=ACAT.RAR[it.r];return '<div class="r" style="color:'+R.col+'">'+R.n+'</div>'+(it.t==='sk'&&it.fx?'<div class="tip" style="margin:2px 0;color:#ffd24a">'+aesc(it.fx)+'</div>':'');}
+function rarTag(it){const R=ACAT.RAR[it.r];return '<div class="r" style="color:'+R.col+'">'+R.n+'</div>'+(it.t==='sk'&&it.fx?'<div class="tip" style="margin:2px 0;color:#ffd24a">'+aesc(it.fx)+'</div>':'')+(it.own?'<div class="tip" style="margin:2px 0;color:#ff9a7a">'+aesc(it.excl||'Account exclusive')+'</div>':'');}
 function itemPrev(it,big){
   if(it.t==='sk')return '<canvas width="'+(big?192:128)+'" height="'+(big?192:128)+'" data-sk="'+it.id+'"></canvas>';
   if(it.t==='nc')return '<div class="ico" style="background:#2a1a0c;width:'+(big?140:96)+'px;height:'+(big?96:64)+'px;font-size:'+(big?28:20)+'px"><span class="'+ncClass(it.id).trim()+'" style="'+ncStyle(it.id)+'">'+aesc((ACC.me&&ACC.me.n)||'Name')+'</span></div>';
@@ -18658,6 +18689,8 @@ function accTab(m){
       ['ZOMBIE KILLS',(st.zk|0).toLocaleString('en-US')],['ROUNDS SURVIVED',st.rs|0],['PLAYER V PLAYER KILLS',st.ggk|0],['PLAYER V PLAYER ROUND WINS',st.ggr|0],['PLAYER V PLAYER MATCH WINS',st.ggm|0],['WIN STREAK (BEST)',(st.ggst|0)+'  ('+(st.ggbs|0)+')']];
     return '<div class="stats">'+S.map(s=>'<div class="stat"><b>'+aesc(s[1])+'</b><span>'+s[0]+'</span></div>').join('')+'</div>'+
       '<h2>WEARING</h2><p>Skin: <b>'+aesc(ACAT.I[m.eq.sk].n)+'</b> &nbsp; Name color: <b>'+nameHtml(ACAT.I[m.eq.nc].n,m.eq.nc)+'</b> &nbsp; Frame: <b>'+aesc(ACAT.I[m.eq.fr].n)+'</b></p>'+
+      '<h2>CHANGE USERNAME</h2><p class="tip" style="margin:0 0 6px">Your next name change costs <b style="color:#ffd84a">'+(500*((m.rn|0)+1)).toLocaleString('en-US')+' coins</b>. Every change costs 500 more than the last one. You have '+m.co.toLocaleString('en-US')+' coins. Your level, items, friends and ladder points all come with you.</p>'+
+      '<div class="row" style="max-width:420px"><input id="a-rn" maxlength="11" placeholder="New username" autocomplete="off" spellcheck="false"><button data-a="ren"'+(m.co<500*((m.rn|0)+1)?' class="d"':'')+'>CHANGE FOR '+(500*((m.rn|0)+1)).toLocaleString('en-US')+'</button></div>'+
       '<div class="row" style="max-width:360px"><button class="d" data-a="logout">LOG OUT</button></div>';
   }
   if(t==='quests'){
@@ -18677,7 +18710,7 @@ function accTab(m){
   }
   if(t==='pass'){
     const S=ACAT.SEASON,sp=m.sp,got=sp.got|0,into=sp.xp-(got-1)*S.xpPer,end=Date.parse(S.end+'T08:00:00Z');
-    let h='<div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap"><h1 style="font-size:26px;text-align:left">'+aesc(S.n)+'</h1><span class="tip">'+aesc(S.sub)+'  -  '+(m.son?'ends in '+fmtIn(end-Date.now()):'this season has ended')+'</span></div>';
+    let h='<div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap"><h1 style="font-size:26px;text-align:left">'+aesc(S.n)+'</h1><span class="tip">'+aesc(S.sub)+'  -  '+(m.son?(ACAT.boostOn()?'<b class="boosted">BOOSTED TIME  -  DOUBLE XP!</b>':'ends in '+fmtIn(end-Date.now())):'this season has ended')+'</span></div>';
     h+='<p>Every bit of XP you earn fills the pass. Tier '+Math.min(S.tiers.length,got+1)+' in <b>'+(got>=S.tiers.length?0:Math.max(0,S.xpPer-into))+' XP</b>. Free crate every 5 tiers, a Thanksgiving skin every 10.</p>';
     if(got<S.tiers.length)h+='<div class="bar" style="height:14px"><i style="width:'+Math.round(clamp(into/S.xpPer,0,1)*100)+'%"></i></div>';
     h+='<div class="track">';
@@ -18725,8 +18758,20 @@ function accTab(m){
     return h;
   }
   if(t==='ladder'){
+    const lk=ACC.lbk||'pvp',LBN=[['pvp','PLAYER V PLAYER'],['zk','ZOMBIE KILLS'],['wv','HIGHEST WAVE'],['lv','HIGHEST LEVEL'],['xp','TOTAL XP']];
+    const sub='<div class="sub2" style="flex-wrap:wrap">'+LBN.map(x=>'<button class="'+(lk===x[0]?'on':'')+'" data-a="lbt" data-v="'+x[0]+'">'+x[1]+'</button>').join('')+'</div>';
+    if(lk!=='pvp'){
+      const D=(ACC.lbd||{})[lk],info={zk:['Most zombie kills of all time. Every zombie you kill on any map counts.','KILLS','Nobody is on this board yet. Go kill some zombies!'],wv:['The highest round anyone has reached on any story map.','WAVE','Nobody is on this board yet. Survive some rounds!'],lv:['The highest account level. Ties are broken by who has more XP.','LEVEL','Nobody is on this board yet.'],xp:['The most total XP earned, ever. (Double XP events count!)','XP','Nobody is on this board yet.']}[lk];
+      let h=sub+'<p>'+info[0]+' Your numbers update every time you open this page.</p>';
+      if(!D||D.k!==lk)return h+'<p class="tip">Loading the ladder...</p>';
+      const fv=p=>lk==='lv'?('LV '+Math.floor(p/1e8)):p.toLocaleString('en-US');
+      h+='<div class="stats" style="margin-bottom:8px"><div class="stat"><b>'+(D.my.rk?'#'+D.my.rk:'-')+'</b><span>YOUR RANK</span></div><div class="stat"><b>'+(D.my.p?fv(D.my.p):'-')+'</b><span>YOUR '+info[1]+'</span></div></div><h2>TOP 20</h2>';
+      if(!D.top.length)h+='<p class="tip">'+info[2]+'</p>';
+      D.top.forEach((r,i)=>{h+='<div class="fr"><b style="width:38px;font-size:18px;color:'+(i===0?'#ffd24a':i===1?'#d8d8e8':i===2?'#e0904a':'#c8a882')+'">#'+(i+1)+'</b>'+avHtml(r.c.sk,r.c.fr,0)+'<div class="fn"><b>'+nameHtml(r.c.n,r.c.nc)+'</b>'+(lk==='lv'?'':' <span class="lvb">LV '+(r.c.lv|0)+'</span>')+(lk==='lv'?'<div class="fs">'+(r.p%1e8).toLocaleString('en-US')+' XP</div>':'')+'</div><b style="font-size:18px;color:#ffd27a">'+fv(r.p)+'</b></div>';});
+      return h;
+    }
     const L=ACC.lad;const pz=ACAT.LADDER.prize;
-    let h='<p>Player V Player ladder for this month. Points: <b>1</b> per kill, <b>3</b> per round win, <b>10</b> per match win. It resets on the 1st. Prizes are paid when you log in next month: #1 3,000 coins, #2 2,000, #3 1,500 (top 3 also get the CHAMPION frame), #4-10 750 coins.</p>';
+    let h=sub+'<p>Player V Player ladder for this month. Points: <b>1</b> per kill, <b>3</b> per round win, <b>10</b> per match win. It resets on the 1st. Prizes are paid when you log in next month: #1 3,000 coins, #2 2,000, #3 1,500 (top 3 also get the CHAMPION frame), #4-10 750 coins.</p>';
     if(!L)return h+'<p class="tip">Loading the ladder...</p>';
     h+='<div class="stats" style="margin-bottom:8px"><div class="stat"><b>'+(L.my.rk?'#'+L.my.rk:'-')+'</b><span>YOUR RANK ('+aesc(L.m)+')</span></div><div class="stat"><b>'+L.my.p+'</b><span>YOUR POINTS</span></div></div>';
     h+='<h2>TOP 20</h2>';
@@ -18800,6 +18845,11 @@ function accBusy(p,okMsg){
   ACC.busy=true;ACC.msg='';ACC.ok='';accRender();
   return p.then(j=>{ACC.busy=false;if(okMsg)ACC.ok=typeof okMsg==='function'?okMsg(j):okMsg;accRender();return j;}).catch(e=>{ACC.busy=false;ACC.msg=e.message;accRender();});
 }
+function accLbLoad(){
+  const k=ACC.lbk||'pvp';
+  if(k==='pvp')accApi('lad').then(j=>{ACC.lad=j;accRender();}).catch(e=>{ACC.msg=e.message;accRender();});
+  else accApi('lb',{k}).then(j=>{ACC.lbd=ACC.lbd||{};ACC.lbd[k]=j;accRender();}).catch(e=>{ACC.msg=e.message;accRender();});
+}
 function accDo(a,v){
   try{sfx('tick');}catch(e){}
   const m=ACC.me;
@@ -18814,11 +18864,17 @@ function accDo(a,v){
       accBusy(accApi('recover',{name:n,rc,pass:p})).then(j=>{if(j&&j.tok){accSaveTok(j.tok);ACC.rc=j.rc;ACC.view='rc';ACC.ok='Password changed! You got a NEW recovery code - the old one no longer works.';accRender();}});break;}
     case 'copyrc':try{navigator.clipboard.writeText(ACC.rc||'');ACC.ok='Copied!';}catch(e){ACC.ok='Select the code and copy it.';}accRender();break;
     case 'rcok':ACC.rc=null;ACC.view='hub';ACC.tab='profile';ACC.ok='';accApi('rcok').then(()=>accRender()).catch(()=>{});accRender();break;
+    case 'ren':{const n=accVal('a-rn').trim(),cost=500*(((m&&m.rn)|0)+1);if(!n){ACC.msg='Type the new username first.';accRender();break;}
+      if(m&&n===m.n){ACC.msg='That is already your username.';accRender();break;}
+      if(ACC.renArm!==n){ACC.renArm=n;ACC.msg='';ACC.ok='Press the button again to confirm: change your name to "'+n+'" for '+cost+' coins.';accRender();const i=document.querySelector('#accov #a-rn');if(i)i.value=n;break;}
+      ACC.renArm=null;
+      accBusy(accApi('ren',{name:n}),j=>j.msg).then(j=>{if(j&&j.me){menu.names[0]=j.me.n;online.name=j.me.n;try{localStorage.setItem('smalleys_oname',j.me.n);}catch(e){}try{sfx('buy');}catch(e){}}});break;}
     case 'logout':{const t=ACC.tok;accApi('out').catch(()=>{});accSaveTok(null);ACC.me=null;delete PCOS[0];ACC.view='login';ACC.lt='in';ACC.ok='You logged out.';accRender();break;}
     case 'tab':ACC.tab=v;ACC.msg='';ACC.ok='';ACC.passScrolled=0;accRender();
       if(v==='friends'){ACC.fl=ACC.fl||null;accApi('fl').then(j=>{ACC.fl=j;accRender();}).catch(e=>{ACC.msg=e.message;accRender();});}
-      if(v==='ladder'){accApi('lad').then(j=>{ACC.lad=j;accRender();}).catch(e=>{ACC.msg=e.message;accRender();});}
+      if(v==='ladder'){ACC.lbk=ACC.lbk||'pvp';accLbLoad();}
       break;
+    case 'lbt':ACC.lbk=v;accRender();accLbLoad();break;
     case 'shopt':ACC.shop=v;accRender();break;
     case 'buy':{const it=ACAT.I[v];if(!it)break;accBusy(accApi('buy',{id:v}),'You bought '+it.n+'! Equip it in the LOCKER.').then(j=>{if(j)try{sfx('buy');}catch(e){}});break;}
     case 'eq':accBusy(accApi('eq',{id:v}),'Equipped!');break;
@@ -19184,7 +19240,31 @@ function feastChip(t){
     txt('LOG IN  /  SIGN UP',x+w/2,y+27,'bold 20px '+HORROR,sel?'#fff3c0':'#ffd27a','center','#000');
     txt('Optional - earn XP, coins, skins and quests',x+w/2,y+45,F(10),'rgba(255,220,170,.75)','center');
   }
+  boostBanner(t,x,y,w,h);
 }
+
+/* ---- double XP event banner: a bouncing arrow pointing up at the account chip, sparkles and a pulsing glow ---- */
+function boostBanner(t,x,y,w,h){
+  if(!ACAT.boostOn())return;
+  const bx=x-70,by=y+h+30,bw=w+70,bh=74,pu=0.5+0.5*Math.sin(t*5),bob=Math.sin(t*6)*5;
+  ctx.save();
+  const ax=x+w/2,ay=y+h+8+bob;
+  ctx.shadowColor='#ffb020';ctx.shadowBlur=10+8*pu;ctx.fillStyle='#ffe27a';ctx.strokeStyle='#7a3a00';ctx.lineWidth=2;
+  ctx.beginPath();ctx.moveTo(ax,ay);ctx.lineTo(ax+14,ay+17);ctx.lineTo(ax+5,ay+17);ctx.lineTo(ax+5,ay+26);ctx.lineTo(ax-5,ay+26);ctx.lineTo(ax-5,ay+17);ctx.lineTo(ax-14,ay+17);ctx.closePath();ctx.fill();ctx.stroke();
+  ctx.shadowBlur=0;
+  const g=ctx.createLinearGradient(bx,by,bx,by+bh);g.addColorStop(0,'#ff7a1a');g.addColorStop(1,'#a8200a');
+  ctx.shadowColor='rgba(255,190,40,'+(0.55+0.4*pu).toFixed(2)+')';ctx.shadowBlur=14+12*pu;ctx.fillStyle=g;rrPath(bx,by,bw,bh,12);ctx.fill();ctx.shadowBlur=0;
+  ctx.lineWidth=3;ctx.strokeStyle=pu>0.5?'#fff3b0':'#ffd24a';rrPath(bx,by,bw,bh,12);ctx.stroke();
+  ctx.save();rrPath(bx,by,bw,bh,12);ctx.clip();const sx=bx-60+((t*0.55)%1)*(bw+120);ctx.fillStyle='rgba(255,255,255,.22)';ctx.beginPath();ctx.moveTo(sx,by);ctx.lineTo(sx+30,by);ctx.lineTo(sx+10,by+bh);ctx.lineTo(sx-20,by+bh);ctx.closePath();ctx.fill();ctx.restore();
+  const sc=1+0.04*pu;ctx.save();ctx.translate(bx+bw/2,by+bh/2);ctx.scale(sc,sc);
+  txt('LAST DAY OF THANKSGIVING',0,-14,'bold 17px '+HORROR,'#fff6d8','center','#3a0a00');
+  txt('SEASON PASS!',0,6,'bold 17px '+HORROR,'#fff6d8','center','#3a0a00');
+  txt('DOUBLE XP!!',0,28,'bold 24px '+HORROR,'#ffe27a','center','#3a0a00');
+  ctx.restore();
+  for(let i=0;i<10;i++){const ph=(t*0.7+i*0.37)%1,sx2=bx+((i*53)%bw),sy=by+bh-ph*(bh+26);ctx.globalAlpha=Math.sin(ph*Math.PI)*0.9;ctx.fillStyle=i%2?'#ffe27a':'#ffffff';ctx.beginPath();ctx.arc(sx2,sy,1.2+(i%3)*0.7,0,TAU);ctx.fill();}
+  ctx.restore();
+}
+
 function drawFeast(){
   const t=performance.now()/1000,it=clamp((t-menu.t0)/0.7,0,1);
   ctx.drawImage(feastStatic(),0,0);
