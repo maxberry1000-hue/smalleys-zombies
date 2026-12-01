@@ -34,7 +34,7 @@ let zoomP2=1.15;try{const z2=parseFloat(localStorage.getItem('smalleys_zoom2'));
 function setView(w,h,z){VWv=w;VHv=h;Z=z;camW=w/z;camH=h/z;}
 /* GAME VERSION: bump GAME_VERSION every time the game is updated (it is also the online-play version check) */
 let WMX=56,WMY=36;
-const GAME_VERSION='4.2',VERSION_LABEL='v.'+GAME_VERSION+' BETA';
+const GAME_VERSION='4.3',VERSION_LABEL='v.'+GAME_VERSION+' BETA';
 try{document.title="Smalley's Zombies  "+VERSION_LABEL;}catch(e){}
 const RAMP={1:['#fff8d0','#ffd24a','#ff8a1c','#d03a10','#4a2418'],2:['#ffffff','#f4fbff','#d6ecff','#bcdcf2']};
 const FONT='"Trebuchet MS","Segoe UI",Arial,sans-serif';
@@ -19190,7 +19190,7 @@ const ACAT=(function(){
   // ---- the NAUGHTY OR NICE mini season is parked for later: flip MINI_ON to true to bring it back (its items are still in the catalog) ----
   const MINI_ON=false;
   // ---- the current pass: a short, random 10-tier pass ----
-  const SPRINT={id:'s2',n:'SNOWDAY SPRINT',sub:'Short Pass  -  10 tiers  -  until Dec 15',start:'2026-12-01',end:'2026-12-15',xpPer:300,tiers:[
+  const SPRINT={id:'s2',n:'SNOWDAY SPRINT',sub:'Short Pass  -  10 tiers  -  until Dec 3',start:'2026-12-01',end:'2026-12-04',xpPer:300,tiers:[
     [{c:200}],[{it:'n4'}],[{cr:'nc'}],[{c:250}],[{it:'f2'}],[{it:'s7'}],[{cr:'fr'}],[{c:300}],[{it:'n6'}],[{it:'m5'},{cr:'sk'},{c:500}]]};
   const miniStart=()=>MINI_ON?Date.parse(MINI.start+'T08:00:00Z'):Infinity;
   const curSeason=t=>MINI_ON&&(t||Date.now())>=miniStart()?MINI:SPRINT;
@@ -19695,6 +19695,7 @@ function ncStyle(id){const it=ACAT.I[id];return it&&it.col?'color:'+it.col:'';}
 function nameHtml(n,nc){return '<span class="'+ncClass(nc).trim()+'" style="'+ncStyle(nc)+'">'+aesc(n)+'</span>';}
 function avHtml(sk,fr,id,sz){const f=ACAT.I[fr]||ACAT.I.f0;return '<div class="av'+(f.anim?' spin':'')+'" style="--fb:'+f.css+(sz?';width:'+sz+'px;height:'+sz+'px;flex:0 0 '+sz+'px':'')+'"><canvas width="96" height="96" data-sk="'+aesc(sk||'def')+'" data-pid="'+(id|0)+'"></canvas></div>';}
 function fmtT(s){s=s|0;const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h?h+'h '+m+'m':m+'m';}
+function fmtLeft(ms){ms=Math.max(0,ms);const h=Math.floor(ms/3600000);if(h>=24){const d=Math.floor(h/24);return d+(d===1?' day':' days');}return h>=1?h+(h===1?' hour':' hours'):Math.max(1,Math.ceil(ms/60000))+' min';}
 function fmtIn(ms){ms=Math.max(0,ms);const h=Math.floor(ms/3600000),m=Math.floor(ms%3600000/60000);return h>=24?Math.floor(h/24)+'d '+(h%24)+'h':h+'h '+m+'m';}
 function accRender(){
   if(!ACC.open)return;const box=document.getElementById('accbox');if(!box)return;
@@ -19788,7 +19789,7 @@ function accTab(m){
   if(t==='pass'){
     const S=ACAT.SEASON,sp=m.sp,path=S.paths?(sp.path||null):null,T=S.paths?(path?S.tiersBy[path]:[]):S.tiers,got=sp.got|0,into=sp.xp-(got-1)*S.xpPer,end=Date.parse(S.end+'T08:00:00Z');
     const nice=path==='nice',col=nice?'#ffe9a0':'#ff5a4a';
-    let h='<div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap"><h1 style="font-size:26px;text-align:left">'+aesc(S.n)+'</h1><span class="tip">'+aesc(S.sub)+'  -  '+(m.son?'<b class="boosted">MINI SEASON! ends in '+fmtIn(end-Date.now())+'</b>':'this season has ended')+'</span></div>';
+    let h='<div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap"><h1 style="font-size:26px;text-align:left">'+aesc(S.n)+'</h1><span class="tip">'+aesc(S.sub)+'  -  '+(m.son?'<b class="boosted">SEASON PASS! ends in '+fmtLeft(end-Date.now())+'</b>':'this season has ended')+'</span></div>';
     if(S.paths){
       if(!path)return h+'<p>The mini season has ended. You never picked a path, so there is nothing to claim.</p>';
       h+='<div style="display:inline-block;margin:4px 0 6px;padding:5px 14px;border-radius:999px;border:2px solid '+col+';color:'+col+';font:bold 15px '+HORROR+';letter-spacing:1px;background:'+(nice?'rgba(20,40,74,.8)':'rgba(52,8,15,.8)')+'">'+(nice?'YOU ARE ON THE NICE LIST':'YOU ARE ON THE NAUGHTY LIST')+'</div>';
@@ -20678,9 +20679,9 @@ function miniBanner(t,x,y,w,h){
   ctx.lineWidth=3;ctx.strokeStyle=pu>0.5?'#ffffff':'#9af0ff';rrPath(bx,by,bw,bh,12);ctx.stroke();
   ctx.save();rrPath(bx,by,bw,bh,12);ctx.clip();const sx=bx-60+((t*0.55)%1)*(bw+120);ctx.fillStyle='rgba(255,255,255,.22)';ctx.beginPath();ctx.moveTo(sx,by);ctx.lineTo(sx+30,by);ctx.lineTo(sx+10,by+bh);ctx.lineTo(sx-20,by+bh);ctx.closePath();ctx.fill();ctx.restore();
   const sc=1+0.04*pu;ctx.save();ctx.translate(bx+bw/2,by+bh/2);ctx.scale(sc,sc);
-  txt('NEW SEASON PASS!',0,-12,'bold 28px '+HORROR,'#ffe27a','center','#1a0a3a');
+  txt('NEW SEASON PASS!',0,-12,'bold 30px '+HORROR,'#ffe27a','center','#1a0a3a');
   txt(M.n+'  -  '+M.tiers.length+' QUICK TIERS',0,12,'bold 15px '+HORROR,'#ffffff','center','#1a0a3a');
-  const left=now<start?'STARTS IN '+fmtIn(start-now):'ENDS IN '+fmtIn(end-now);txt(left,0,32,'bold 11px '+FONT,'#bff4ff','center','#1a0a3a');
+  const left=now<start?'STARTS IN '+fmtIn(start-now):'ENDS IN '+fmtLeft(end-now).toUpperCase();txt(left,0,32,'bold 11px '+FONT,'#bff4ff','center','#1a0a3a');
   ctx.restore();
   for(let i=0;i<12;i++){const ph=(t*0.7+i*0.37)%1,sx2=bx+((i*53)%bw),sy=by+bh-ph*(bh+26);ctx.globalAlpha=Math.sin(ph*Math.PI)*0.9;ctx.fillStyle=i%2?'#ffe27a':'#ffffff';ctx.beginPath();ctx.arc(sx2,sy,1.2+(i%3)*0.7,0,TAU);ctx.fill();}
   ctx.restore();
@@ -20807,7 +20808,7 @@ function gateFall(t){
    a step tracker, glowing titles, a scan beam and a news ticker at the bottom. (Replaces the old autumn background.) */
 const MPG={cv:null,motes:null,ticks:[
   'SEARCHING FOR MR. SMALLEYS ENERGY VORTEX',
-  'NEW SEASON PASS: SNOWDAY SPRINT! 10 QUICK TIERS!',
+  (()=>{const ms=Date.parse(ACAT.SEASON.end+'T08:00:00Z')-Date.now();return ms>0?'NEW SEASON PASS: '+ACAT.SEASON.n+'! '+ACAT.SEASON.tiers.length+' QUICK TIERS - ENDS IN '+fmtLeft(ms).toUpperCase()+'!':ACAT.SEASON.n+' HAS ENDED - THE NEXT PASS IS COMING SOON!';})(),
   'TIP: THE LAST ZOMBIE OF A ROUND ALWAYS DROPS SOMETHING GOOD',
   'SPECIMEN 7 WOULD LIKE TO SPEAK TO THE MANAGER',
   'TIP: SPRINT IS FASTER THAN A ZOMBIE, BUT NOT FOR LONG',
